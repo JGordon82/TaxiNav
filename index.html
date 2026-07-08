@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="utf-8">
+<title>TaxiNav</title>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v3.5.0/mapbox-gl.js"></script>
+<link href="https://api.mapbox.com/mapbox-gl-js/v3.5.0/mapbox-gl.css" rel="stylesheet"/>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+#map{
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:100%;
+}
+
+/* Top Logo */
+
+#titleBar{
+    position:absolute;
+    top:15px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#111;
+    color:white;
+    padding:12px 30px;
+    border-radius:15px;
+    font-size:32px;
+    font-weight:bold;
+    z-index:10;
+    box-shadow:0 4px 12px rgba(0,0,0,.5);
+}
+
+/* Left Panel */
+
+#controlPanel{
+    position:absolute;
+    top:110px;
+    left:20px;
+
+    width:320px;
+
+    background:#1b1b1b;
+    color:white;
+
+    padding:20px;
+
+    border-radius:18px;
+
+    z-index:10;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.45);
+}
+
+#controlPanel h2{
+    margin-top:0;
+    margin-bottom:20px;
+    font-size:34px;
+}
+
+.status{
+    margin:12px 0;
+    font-size:22px;
+}
+
+button{
+
+    width:100%;
+    margin-top:25px;
+
+    padding:18px;
+
+    font-size:22px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#0b7cff;
+    color:white;
+
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0069dd;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<div id="titleBar">
+✈ TaxiNav
+</div>
+
+<div id="controlPanel">
+
+<h2>Prototype Version 1</h2>
+
+<div class="status">
+<b>Airport:</b> PTK
+</div>
+
+<div class="status">
+<b>Status:</b> <span id="statusText">Ready</span>
+</div>
+
+<div class="status">
+<b>Aircraft:</b> None Selected
+</div>
+
+<button onclick="startNavigation()">
+Start Navigation
+</button>
+</div>
+
+<script>
+
+mapboxgl.accessToken='pk.eyJ1Ijoiam9obmdyZG44MiIsImEiOiJjbXFqdWJqeTcwbDZ3MnlxMWQ1d3ZydHF3In0.MPQvY51kcI8Ea58FH_Ib2g';
+
+const map=new mapboxgl.Map({
+
+container:'map',
+
+style:'mapbox://styles/mapbox/satellite-v9',
+
+center:[-83.4205,42.6656],
+
+zoom:15
+
+});
+
+map.addControl(new mapboxgl.NavigationControl());
+
+// Aircraft Marker
+
+const aircraftElement = document.createElement('div');
+
+aircraftElement.innerHTML = "✈️";
+
+aircraftElement.style.fontSize = "34px";
+aircraftElement.style.cursor = "pointer";
+
+const aircraft = new mapboxgl.Marker({
+    element: aircraftElement
+})
+.setLngLat([-83.4205, 42.6656])
+.addTo(map);
+function startNavigation(){
+    document.getElementById("statusText").innerText = "Navigation Active";
+}
+</script>
+
+</body>
+
+</html>
